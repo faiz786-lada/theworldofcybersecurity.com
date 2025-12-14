@@ -1,0 +1,2410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The World of Cybersecurity</title>
+    <meta name="google-site-verification" content="__I0qyE3UMOjkaC0QWmEGxC9zY2_mJV6CnU6TTanBWg" />
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --white: #ffffff;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --dark-bg: #1a2530;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* 3D Background */
+        .bg-3d {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        .cube {
+            position: absolute;
+            transform-style: preserve-3d;
+            animation: rotate 20s infinite linear;
+        }
+
+        .cube-1 {
+            width: 100px;
+            height: 100px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .cube-2 {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            right: 15%;
+            animation-delay: -5s;
+        }
+
+        .cube-3 {
+            width: 80px;
+            height: 80px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: -10s;
+        }
+
+        .face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+        }
+
+        .front  { transform: translateZ(50px); }
+        .back   { transform: rotateY(180deg) translateZ(50px); }
+        .right  { transform: rotateY(90deg) translateZ(50px); }
+        .left   { transform: rotateY(-90deg) translateZ(50px); }
+        .top    { transform: rotateX(90deg) translateZ(50px); }
+        .bottom { transform: rotateX(-90deg) translateZ(50px); }
+
+        @keyframes rotate {
+            from { transform: rotateX(0) rotateY(0) rotateZ(0); }
+            to { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-20px) translateX(10px); }
+        }
+
+        /* Header with 3D Effect */
+        header {
+            background: rgba(44, 62, 80, 0.95);
+            backdrop-filter: blur(10px);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: #00f3ff;
+            text-shadow: 0 0 10px #00f3ff;
+        }
+
+        .logo:hover {
+            transform: scale(1.1) rotateY(10deg);
+        }
+
+        /* MAIN NAVIGATION */
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-main {
+            display: flex;
+            list-style: none;
+            gap: 0.8rem;
+            align-items: center;
+            margin-right: 1rem;
+        }
+
+        .nav-main li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.6rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+            font-size: 0.95rem;
+        }
+
+        .nav-main li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-main li a:hover::before {
+            left: 100%;
+        }
+
+        .nav-main li a:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .nav-main li a.active {
+            background: rgba(0, 243, 255, 0.2);
+            border: 1px solid #00f3ff;
+        }
+
+        /* Utility Navigation */
+        .nav-utility {
+            display: flex;
+            list-style: none;
+            gap: 0.8rem;
+            align-items: center;
+            border-left: 1px solid rgba(255,255,255,0.2);
+            padding-left: 1rem;
+        }
+
+        .nav-utility li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.6rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+            font-size: 0.95rem;
+        }
+
+        .nav-utility li a:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Three Line Menu - AB HAR DEVICE PE VISIBLE */
+        .three-line-menu {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .three-line-menu:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .three-line-menu span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--white);
+            margin: 3px 0;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        .three-line-menu.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .three-line-menu.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .three-line-menu.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+
+        .menu-dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 20px;
+            background: rgba(44, 62, 80, 0.95);
+            backdrop-filter: blur(10px);
+            min-width: 250px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 101;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .menu-dropdown.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .menu-dropdown button {
+            width: 100%;
+            padding: 12px 16px;
+            text-align: left;
+            border: none;
+            background: none;
+            color: var(--white);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .menu-dropdown button:last-child {
+            border-bottom: none;
+        }
+
+        .menu-dropdown button:hover {
+            background-color: rgba(52, 152, 219, 0.3);
+        }
+
+        /* Search Bar */
+        .search-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            position: relative;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            font-size: 1.1rem;
+            color: var(--white);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: #00f3ff;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), 0 0 30px rgba(0,243,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .search-bar::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+            justify-content: center;
+        }
+
+        .category-btn {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid #00f3ff;
+            color: #00f3ff;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .category-btn.active {
+            background: #00f3ff;
+            color: var(--dark);
+            box-shadow: 0 10px 20px rgba(0,243,255,0.4);
+            transform: translateY(-2px);
+        }
+
+        .category-btn:hover:not(.active) {
+            background: rgba(0,243,255,0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,243,255,0.3);
+        }
+
+        /* Hero Section with 3D */
+        .hero {
+            padding: 8rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            animation: heroEntrance 1s ease-out;
+        }
+
+        @keyframes heroEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(50px) rotateX(10deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            background: linear-gradient(45deg, #00f3ff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #00f3ff; }
+            to { text-shadow: 0 0 20px #ff00ff, 0 0 30px #ff00ff; }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #3498db, #00f3ff);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(52, 152, 219, 0.6);
+        }
+
+        /* Content Sections */
+        .container {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #00f3ff, #ff00ff);
+            margin: 0.5rem auto;
+            border-radius: 2px;
+        }
+
+        /* 3D Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .content-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(0,243,255,0.1), rgba(255,0,255,0.1));
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .content-card:hover::before {
+            opacity: 1;
+        }
+
+        .content-card:hover {
+            transform: translateY(-15px) rotateX(5deg) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 50px rgba(0,243,255,0.2);
+        }
+
+        .content-card img, 
+        .content-card video,
+        .content-card iframe {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .content-card:hover img,
+        .content-card:hover video,
+        .content-card:hover iframe {
+            transform: scale(1.1);
+        }
+
+        .content-info {
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content-info h3 {
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            color: #00f3ff;
+        }
+
+        .content-info p {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 1rem;
+        }
+
+        /* 3D Statistics */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3), 0 0 30px rgba(0,243,255,0.2);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #00f3ff;
+            text-shadow: 0 0 10px rgba(0,243,255,0.5);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: rgba(44, 62, 80, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 4rem 0;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            color: #00f3ff;
+        }
+
+        .contact-info p {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-info i {
+            color: #00f3ff;
+            font-size: 1.2rem;
+        }
+
+        .contact-info a {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-info a:hover {
+            color: #00f3ff;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(26, 37, 48, 0.9);
+            backdrop-filter: blur(10px);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* 3D Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(45deg, #3498db, #00f3ff);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 99;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+            text-decoration: none;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 25px rgba(52, 152, 219, 0.6);
+        }
+
+        /* 3D Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 1000;
+        }
+
+        .chat-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(45deg, #3498db, #00f3ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+            text-decoration: none;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(52, 152, 219, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(52, 152, 219, 0);
+            }
+        }
+
+        .chat-icon:hover {
+            transform: scale(1.1);
+            animation: none;
+        }
+
+        .chat-icon i {
+            color: white;
+            font-size: 28px;
+        }
+
+        /* Full Screen Chat - RESTORED */
+        .fullscreen-chat {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 1003;
+            flex-direction: column;
+        }
+
+        .fullscreen-chat.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background: var(--primary);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .chat-header h3 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .close-chat {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+
+        .close-chat:hover {
+            background-color: rgba(255,255,255,0.2);
+        }
+
+        .chat-frame {
+            flex: 1;
+            border: none;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Admin Modal - CENTERED */
+        .admin-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: rgba(255,255,255,0.95);
+            padding: 3rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            animation: modalAppear 0.5s ease;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.8) rotateX(-10deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotateX(0);
+            }
+        }
+
+        .modal-content h2 {
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        .admin-btn {
+            background: linear-gradient(45deg, #3498db, #00f3ff);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .admin-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--primary);
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--accent);
+        }
+
+        /* Admin Panel - CENTERED AND PROPER */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            z-index: 1001;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .admin-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .logout-btn {
+            background: linear-gradient(45deg, var(--accent), var(--warning));
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        .upload-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .upload-section h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .media-preview {
+            margin-top: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .media-preview img, 
+        .media-preview video,
+        .media-preview iframe {
+            max-width: 200px;
+            max-height: 150px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        /* Image Upload Styles */
+        .image-upload-container {
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        .image-upload-container:hover {
+            border-color: var(--secondary);
+        }
+
+        .image-upload-container.dragover {
+            border-color: var(--secondary);
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            color: white;
+            z-index: 1002;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: slideInRight 0.5s ease;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .notification.success {
+            background: var(--success);
+        }
+
+        .notification.error {
+            background: var(--accent);
+        }
+
+        /* Delete Button */
+        .delete-btn {
+            background: linear-gradient(45deg, var(--accent), var(--warning));
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .delete-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        /* File Upload Styles */
+        .file-upload-container {
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        .file-upload-container:hover {
+            border-color: var(--secondary);
+        }
+
+        .file-upload-container.dragover {
+            border-color: var(--secondary);
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .nav-main li a,
+            .nav-utility li a {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.9rem;
+            }
+            
+            .logo {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .nav-main li a,
+            .nav-utility li a {
+                padding: 0.4rem 0.6rem;
+                font-size: 0.85rem;
+            }
+            
+            .logo {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            
+            .three-line-menu {
+                display: flex;
+            }
+            
+            nav {
+                display: none;
+                width: 100%;
+                order: 3;
+            }
+            
+            .header-container.active nav {
+                display: flex;
+                flex-direction: column;
+                background: rgba(44, 62, 80, 0.95);
+                backdrop-filter: blur(10px);
+                padding: 1rem;
+                border-radius: 10px;
+                margin-top: 1rem;
+            }
+            
+            .nav-main,
+            .nav-utility {
+                flex-direction: column;
+                width: 100%;
+                gap: 0.5rem;
+                margin: 0;
+                padding: 0;
+                border: none;
+            }
+            
+            .nav-main li,
+            .nav-utility li {
+                width: 100%;
+            }
+            
+            .nav-main li a,
+            .nav-utility li a {
+                width: 100%;
+                justify-content: center;
+                padding: 0.8rem 1rem;
+            }
+        }
+
+        /* Computer pe normal navigation hide karo, sirf three line menu show karo */
+        @media (min-width: 769px) {
+            nav {
+                display: none;
+            }
+            
+            .three-line-menu {
+                display: flex;
+            }
+        }
+
+        /* Dark Mode Styles */
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a2530 0%, #2c3e50 100%);
+        }
+
+        body.dark-mode .content-card {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        body.dark-mode .search-bar {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        body.dark-mode .category-btn {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        body.dark-mode .stat-item {
+            background: rgba(255, 255, 255, 0.05);
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- 3D Background -->
+    <div class="bg-3d">
+        <div class="cube cube-1">
+            <div class="face front"></div>
+            <div class="face back"></div>
+            <div class="face right"></div>
+            <div class="face left"></div>
+            <div class="face top"></div>
+            <div class="face bottom"></div>
+        </div>
+        <div class="cube cube-2">
+            <div class="face front"></div>
+            <div class="face back"></div>
+            <div class="face right"></div>
+            <div class="face left"></div>
+            <div class="face top"></div>
+            <div class="face bottom"></div>
+        </div>
+        <div class="cube cube-3">
+            <div class="face front"></div>
+            <div class="face back"></div>
+            <div class="face right"></div>
+            <div class="face left"></div>
+            <div class="face top"></div>
+            <div class="face bottom"></div>
+        </div>
+    </div>
+
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Header with ALL NAVIGATION VISIBLE -->
+    <header>
+        <div class="header-container">
+            <!-- Three Line Menu - AB HAR DEVICE PE VISIBLE -->
+            <div class="three-line-menu" id="three-line-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <!-- Menu Dropdown -->
+            <div class="menu-dropdown" id="menu-dropdown">
+                <button id="cyber-form-btn">
+                    <i class="fas fa-file-alt"></i> Cyber Form
+                </button>
+                <button id="important-notice-btn">
+                    <i class="fas fa-exclamation-circle"></i> Important Notice
+                </button>
+                <!-- DOWNLOAD PDF BUTTON -->
+                <button id="download-pdf-btn">
+                    <i class="fas fa-download"></i> Download PDF
+                </button>
+                <button id="dark-mode-toggle-menu">
+                    <i class="fas fa-moon"></i> Dark Mode
+                </button>
+                <button id="admin-login-btn-menu">
+                    <i class="fas fa-lock"></i> Admin Login
+                </button>
+                <button id="home-btn-menu">
+                    <i class="fas fa-home"></i> Home
+                </button>
+                <button id="articles-btn-menu">
+                    <i class="fas fa-newspaper"></i> Articles
+                </button>
+                <button id="videos-btn-menu">
+                    <i class="fas fa-play-circle"></i> Videos
+                </button>
+                <button id="contact-btn-menu">
+                    <i class="fas fa-envelope"></i> Contact
+                </button>
+            </div>
+            
+            <a href="#home" class="logo">The World of <span>Cybersecurity</span></a>
+            
+            <!-- Main Navigation - COMPUTER PE HIDDEN -->
+            <nav>
+                <ul class="nav-main">
+                    <li><a href="#home" class="nav-link active" data-section="home">
+                        <i class="fas fa-home"></i> Home
+                    </a></li>
+                    <li><a href="#articles" class="nav-link" data-section="articles">
+                        <i class="fas fa-newspaper"></i> Articles
+                    </a></li>
+                    <li><a href="#videos" class="nav-link" data-section="videos">
+                        <i class="fas fa-play-circle"></i> Videos
+                    </a></li>
+                    <li><a href="#contact" class="nav-link" data-section="contact">
+                        <i class="fas fa-envelope"></i> Contact
+                    </a></li>
+                </ul>
+                
+                <!-- Utility Navigation -->
+                <ul class="nav-utility">
+                    <li><a href="#" class="nav-link" id="dark-mode-toggle">
+                        <i class="fas fa-moon"></i> Dark Mode
+                    </a></li>
+                    <li><a href="#" class="nav-link" id="admin-login-btn">
+                        <i class="fas fa-lock"></i> Admin
+                    </a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Protecting Your Digital World</h1>
+            <p>Learn the latest cybersecurity techniques and protect yourself from digital threats with our comprehensive resources and guides.</p>
+            <a href="#articles" class="btn">Explore Resources</a>
+        </div>
+    </section>
+    
+    <!-- Statistics -->
+    <div class="container">
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number" id="articles-count">0</div>
+                <div>Articles</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="videos-count">0</div>
+                <div>Videos</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="total-views">0</div>
+                <div>Total Views</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Search Bar -->
+    <div class="container">
+        <div class="search-container">
+            <input type="text" class="search-bar" id="search-bar" placeholder="Search articles and videos...">
+        </div>
+    </div>
+    
+    <!-- Categories -->
+    <div class="container">
+        <div class="categories" id="categories">
+            <button class="category-btn active" data-category="all">All</button>
+            <button class="category-btn" data-category="phishing">Phishing</button>
+            <button class="category-btn" data-category="passwords">Passwords</button>
+            <button class="category-btn" data-category="network">Network Security</button>
+            <button class="category-btn" data-category="malware">Malware</button>
+            <button class="category-btn" data-category="privacy">Privacy</button>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Articles Section -->
+        <section id="articles">
+            <div class="section-title">
+                <h2>Latest Articles</h2>
+            </div>
+            <div class="content-grid" id="articles-grid">
+                <!-- Articles will be loaded here dynamically -->
+            </div>
+        </section>
+        
+        <!-- Videos Section -->
+        <section id="videos">
+            <div class="section-title">
+                <h2>Video Tutorials</h2>
+            </div>
+            <div class="content-grid" id="videos-grid">
+                <!-- Videos will be loaded here dynamically -->
+            </div>
+        </section>
+    </div>
+    
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> unknown ,location </p>
+                <p><i class="fas fa-envelope"></i> <a href="mailto:thwrldfcbrscrt@gmail.com">thwrldfcbrscrt@gmail.com</a></p>
+            </div>
+            <div class="contact-info">
+                <h3>Follow Us</h3>
+                <p><i class="fab fa-instagram"></i> @the_world_of_cyber_security</p>
+                <p><i class="fab fa-facebook"></i> The World of Cybersecurity</p>
+                <p><i class="fab fa-twitter"></i> @cybersecurityworld</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 The World of Cybersecurity. All rights reserved.</p>
+    </footer>
+    
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+    
+    <!-- Chat Widget - NOW OPENS FULL SCREEN -->
+    <div class="chat-widget">
+        <div class="chat-icon" id="chat-icon">
+            <i class="fas fa-comments"></i>
+        </div>
+    </div>
+    
+    <!-- Full Screen Chat - RESTORED AND CONNECTED TO CYBER QUERY -->
+    <div class="fullscreen-chat" id="fullscreen-chat">
+        <div class="chat-header">
+            <h3>Cyber Query Assistant</h3>
+            <button class="close-chat" id="close-chat">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <iframe 
+            src="https://faiz786-lada.github.io/Cyber-query/" 
+            class="chat-frame" 
+            id="chat-frame"
+            title="Cyber Query Assistant">
+        </iframe>
+    </div>
+    
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+    
+    <!-- Admin Login Modal - NOW CENTERED -->
+    <div class="admin-modal" id="admin-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Admin Login</h2>
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <label for="admin-email">Email Address</label>
+                    <input type="email" id="admin-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="admin-password">Password</label>
+                    <input type="password" id="admin-password" required>
+                </div>
+                <button type="submit" class="admin-btn">Login</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Admin Panel - NOW CENTERED AND PROPER -->
+    <div class="admin-panel" id="admin-panel">
+        <div class="admin-container">
+            <div class="admin-header">
+                <h2 class="admin-title">Admin Panel</h2>
+                <button class="logout-btn" id="logout-btn">Logout</button>
+            </div>
+            
+            <div class="upload-section">
+                <h3>Upload New Article</h3>
+                <form id="article-form">
+                    <div class="form-group">
+                        <label for="article-title">Title</label>
+                        <input type="text" id="article-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="article-description">Description</label>
+                        <textarea id="article-description" class="form-control" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="article-category">Category</label>
+                        <select id="article-category" required>
+                            <option value="phishing">Phishing</option>
+                            <option value="passwords">Passwords</option>
+                            <option value="network">Network Security</option>
+                            <option value="malware">Malware</option>
+                            <option value="privacy">Privacy</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="article-image">Image Upload</label>
+                        <div class="image-upload-container" id="image-upload-container">
+                            <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                            <p>Click to upload image or drag & drop</p>
+                            <input type="file" id="article-image-file" accept="image/*" style="display: none;">
+                        </div>
+                        <div class="media-preview" id="article-image-preview"></div>
+                        <input type="hidden" id="article-image-url">
+                    </div>
+                    <button type="submit" class="admin-btn">Upload Article</button>
+                </form>
+            </div>
+            
+            <div class="upload-section">
+                <h3>Upload New Video</h3>
+                <form id="video-form">
+                    <div class="form-group">
+                        <label for="video-title">Title</label>
+                        <input type="text" id="video-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="video-description">Description</label>
+                        <textarea id="video-description" class="form-control" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="video-category">Category</label>
+                        <select id="video-category" required>
+                            <option value="phishing">Phishing</option>
+                            <option value="passwords">Passwords</option>
+                            <option value="network">Network Security</option>
+                            <option value="malware">Malware</option>
+                            <option value="privacy">Privacy</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="video-source">Video Source</label>
+                        <select id="video-source" required>
+                            <option value="youtube">YouTube</option>
+                            <option value="vimeo">Vimeo</option>
+                            <option value="direct">Direct URL</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="video-url-container">
+                        <label for="video-url">Video URL</label>
+                        <input type="url" id="video-url" placeholder="Enter video URL" required>
+                        <div class="media-preview" id="video-preview"></div>
+                    </div>
+                    <button type="submit" class="admin-btn">Upload Video</button>
+                </form>
+            </div>
+            
+            <div class="upload-section">
+                <h3>Manage Content</h3>
+                <h4>Articles</h4>
+                <div class="content-grid" id="admin-articles-grid">
+                    <!-- Articles will be loaded here -->
+                </div>
+                <h4>Videos</h4>
+                <div class="content-grid" id="admin-videos-grid">
+                    <!-- Videos will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics.js";
+        import { getDatabase, ref, set, onValue, push, remove, update } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyC3lpqr7Gb6c3JhIeG2ZQDfqegroWGOvrw",
+            authDomain: "world-of-cybersecurity-e3869.firebaseapp.com",
+            databaseURL: "https://world-of-cybersecurity-e3869-default-rtdb.firebaseio.com",
+            projectId: "world-of-cybersecurity-e3869",
+            storageBucket: "world-of-cybersecurity-e3869.firebasestorage.app",
+            messagingSenderId: "570763000275",
+            appId: "1:570763000275:web:7986f21cb9d5206d961726",
+            measurementId: "G-NPRVC9JSC5"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const database = getDatabase(app);
+
+        // Make Firebase available globally
+        window.firebaseDatabase = database;
+        window.firebaseRef = ref;
+        window.firebaseSet = set;
+        window.firebaseOnValue = onValue;
+        window.firebasePush = push;
+        window.firebaseRemove = remove;
+        window.firebaseUpdate = update;
+    </script>
+
+    <script>
+        // Admin credentials
+        const ADMIN_EMAIL = "faizbabu1212@gmail.com";
+        const ADMIN_PASSWORD = "admin@123";
+        
+        // DOM Elements
+        const adminLoginBtn = document.getElementById('admin-login-btn');
+        const adminModal = document.getElementById('admin-modal');
+        const closeModal = document.querySelector('.close-modal');
+        const adminLoginForm = document.getElementById('admin-login-form');
+        const adminPanel = document.getElementById('admin-panel');
+        const logoutBtn = document.getElementById('logout-btn');
+        const notification = document.getElementById('notification');
+        const searchBar = document.getElementById('search-bar');
+        const darkModeToggle = document.getElementById('dark-mode-toggle');
+        const backToTopBtn = document.getElementById('back-to-top');
+        const categoriesContainer = document.getElementById('categories');
+        const articlesCountEl = document.getElementById('articles-count');
+        const videosCountEl = document.getElementById('videos-count');
+        const totalViewsEl = document.getElementById('total-views');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        // Chat elements - RESTORED
+        const chatIcon = document.getElementById('chat-icon');
+        const fullscreenChat = document.getElementById('fullscreen-chat');
+        const closeChat = document.getElementById('close-chat');
+        const chatFrame = document.getElementById('chat-frame');
+        
+        const articleForm = document.getElementById('article-form');
+        const videoForm = document.getElementById('video-form');
+        const videoSourceSelect = document.getElementById('video-source');
+        const videoUrlContainer = document.getElementById('video-url-container');
+        
+        const articlesGrid = document.getElementById('articles-grid');
+        const videosGrid = document.getElementById('videos-grid');
+        const adminArticlesGrid = document.getElementById('admin-articles-grid');
+        const adminVideosGrid = document.getElementById('admin-videos-grid');
+        
+        // Three Line Menu Elements
+        const threeLineMenu = document.getElementById('three-line-menu');
+        const menuDropdown = document.getElementById('menu-dropdown');
+        const cyberFormBtn = document.getElementById('cyber-form-btn');
+        const importantNoticeBtn = document.getElementById('important-notice-btn');
+        const darkModeToggleMenu = document.getElementById('dark-mode-toggle-menu');
+        const adminLoginBtnMenu = document.getElementById('admin-login-btn-menu');
+        const homeBtnMenu = document.getElementById('home-btn-menu');
+        const articlesBtnMenu = document.getElementById('articles-btn-menu');
+        const videosBtnMenu = document.getElementById('videos-btn-menu');
+        const contactBtnMenu = document.getElementById('contact-btn-menu');
+        
+        // NAYA DOWNLOAD PDF BUTTON
+        const downloadPdfBtn = document.getElementById('download-pdf-btn');
+        
+        // Image Upload Elements
+        const imageUploadContainer = document.getElementById('image-upload-container');
+        const articleImageFile = document.getElementById('article-image-file');
+        const articleImagePreview = document.getElementById('article-image-preview');
+        const articleImageUrl = document.getElementById('article-image-url');
+        
+        // Data storage - Now using Firebase
+        let articles = [];
+        let videos = [];
+        let currentSection = 'home';
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            loadDataFromFirebase();
+            setupEventListeners();
+            setActiveNav('home');
+            
+            // Check for dark mode preference
+            if (localStorage.getItem('dark-mode') === 'enabled') {
+                document.body.classList.add('dark-mode');
+                darkModeToggle.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+                darkModeToggleMenu.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+            }
+        });
+
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Random properties
+                const size = Math.random() * 5 + 2;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const delay = Math.random() * 6;
+                const duration = Math.random() * 3 + 3;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Set active navigation
+        function setActiveNav(section) {
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-section') === section) {
+                    link.classList.add('active');
+                }
+            });
+            currentSection = section;
+        }
+        
+        // Load data from Firebase
+        function loadDataFromFirebase() {
+            const articlesRef = window.firebaseRef(window.firebaseDatabase, 'articles');
+            const videosRef = window.firebaseRef(window.firebaseDatabase, 'videos');
+            
+            // Load articles
+            window.firebaseOnValue(articlesRef, (snapshot) => {
+                const data = snapshot.val();
+                articles = data ? Object.values(data) : [];
+                updateStats();
+                renderArticles();
+                renderAdminArticles();
+            });
+            
+            // Load videos
+            window.firebaseOnValue(videosRef, (snapshot) => {
+                const data = snapshot.val();
+                videos = data ? Object.values(data) : [];
+                updateStats();
+                renderVideos();
+                renderAdminVideos();
+            });
+        }
+        
+        // Save data to Firebase
+        function saveDataToFirebase() {
+            const articlesRef = window.firebaseRef(window.firebaseDatabase, 'articles');
+            const videosRef = window.firebaseRef(window.firebaseDatabase, 'videos');
+            
+            // Convert arrays to objects with IDs as keys
+            const articlesObj = {};
+            articles.forEach(article => {
+                articlesObj[article.id] = article;
+            });
+            
+            const videosObj = {};
+            videos.forEach(video => {
+                videosObj[video.id] = video;
+            });
+            
+            window.firebaseSet(articlesRef, articlesObj);
+            window.firebaseSet(videosRef, videosObj);
+        }
+        
+        // Set up all event listeners
+        function setupEventListeners() {
+            // Three Line Menu functionality
+            threeLineMenu.addEventListener('click', function() {
+                this.classList.toggle('active');
+                menuDropdown.classList.toggle('active');
+            });
+            
+            // Close menu when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!threeLineMenu.contains(e.target) && !menuDropdown.contains(e.target)) {
+                    threeLineMenu.classList.remove('active');
+                    menuDropdown.classList.remove('active');
+                }
+            });
+            
+            // Cyber Form Button
+            cyberFormBtn.addEventListener('click', function() {
+                window.open('https://faiz786-lada.github.io/suggestion.com/', '_blank');
+                threeLineMenu.classList.remove('active');
+                menuDropdown.classList.remove('active');
+            });
+            
+            // Important Notice Button
+            importantNoticeBtn.addEventListener('click', function() {
+                window.open('https://faiz786-lada.github.io/Important-notice.com/', '_blank');
+                threeLineMenu.classList.remove('active');
+                menuDropdown.classList.remove('active');
+            });
+
+            // NAYA DOWNLOAD PDF BUTTON - YEH MAIN CODE HAI
+            downloadPdfBtn.addEventListener('click', function() {
+                window.open('https://faiz786-lada.github.io/Pdf/', '_blank');
+                threeLineMenu.classList.remove('active');
+                menuDropdown.classList.remove('active');
+            });
+
+            // Dark Mode Toggle in Menu
+            darkModeToggleMenu.addEventListener('click', function() {
+                document.body.classList.toggle('dark-mode');
+                
+                if (document.body.classList.contains('dark-mode')) {
+                    localStorage.setItem('dark-mode', 'enabled');
+                    darkModeToggle.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+                    darkModeToggleMenu.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+                } else {
+                    localStorage.setItem('dark-mode', 'disabled');
+                    darkModeToggle.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+                    darkModeToggleMenu.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+                }
+                threeLineMenu.classList.remove('active');
+                menuDropdown.classList.remove('active');
+            });
+
+            // Admin Login in Menu
+            adminLoginBtnMenu.addEventListener('click', function() {
+                adminModal.style.display = 'flex';
+                threeLineMenu.classList.remove('active');
+                menuDropdown.classList.remove('active');
+            });
+
+            // Navigation in Menu
+            homeBtnMenu.addEventListener('click', function() {
+                setActiveNav('home');
+                document.getElementById('home').scrollIntoView({ behavior: 'smooth' });
+                threeLineMenu.classList.remove('active');
+                menuDropdown.classList.remove('active');
+            });
+
+            articlesBtnMenu.addEventListener('click', function() {
+                setActiveNav('articles');
+                document.getElementById('articles').scrollIntoView({ behavior: 'smooth' });
+                threeLineMenu.classList.remove('active');
+                menuDropdown.classList.remove('active');
+            });
+
+            videosBtnMenu.addEventListener('click', function() {
+                setActiveNav('videos');
+                document.getElementById('videos').scrollIntoView({ behavior: 'smooth' });
+                threeLineMenu.classList.remove('active');
+                menuDropdown.classList.remove('active');
+            });
+
+            contactBtnMenu.addEventListener('click', function() {
+                setActiveNav('contact');
+                document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+                threeLineMenu.classList.remove('active');
+                menuDropdown.classList.remove('active');
+            });
+
+            // Navigation links
+            navLinks.forEach(link => {
+                if (link.id !== 'dark-mode-toggle' && link.id !== 'admin-login-btn') {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const section = this.getAttribute('data-section');
+                        setActiveNav(section);
+                        
+                        // Smooth scroll to section
+                        document.getElementById(section).scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        threeLineMenu.classList.remove('active');
+                        menuDropdown.classList.remove('active');
+                    });
+                }
+            });
+
+            // Dark mode toggle
+            darkModeToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.body.classList.toggle('dark-mode');
+                
+                if (document.body.classList.contains('dark-mode')) {
+                    localStorage.setItem('dark-mode', 'enabled');
+                    darkModeToggle.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+                    darkModeToggleMenu.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+                } else {
+                    localStorage.setItem('dark-mode', 'disabled');
+                    darkModeToggle.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+                    darkModeToggleMenu.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+                }
+            });
+            
+            // Back to top button
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopBtn.classList.add('visible');
+                } else {
+                    backToTopBtn.classList.remove('visible');
+                }
+            });
+            
+            backToTopBtn.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            
+            // Category filtering
+            categoriesContainer.addEventListener('click', function(e) {
+                if (e.target.classList.contains('category-btn')) {
+                    // Remove active class from all buttons
+                    document.querySelectorAll('.category-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    
+                    // Add active class to clicked button
+                    e.target.classList.add('active');
+                    
+                    const category = e.target.getAttribute('data-category');
+                    filterContent(category);
+                }
+            });
+            
+            // Chat functionality - RESTORED
+            chatIcon.addEventListener('click', function() {
+                fullscreenChat.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            closeChat.addEventListener('click', function() {
+                fullscreenChat.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Close chat when clicking outside
+            fullscreenChat.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    fullscreenChat.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Image Upload Functionality
+            imageUploadContainer.addEventListener('click', function() {
+                articleImageFile.click();
+            });
+            
+            articleImageFile.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    const file = this.files[0];
+                    articleImagePreview.innerHTML = '';
+                    
+                    if (file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            const img = document.createElement('img');
+                            img.src = e.target.result;
+                            img.alt = 'Image Preview';
+                            img.style.maxWidth = '200px';
+                            img.style.maxHeight = '150px';
+                            articleImagePreview.appendChild(img);
+                            
+                            // Store the image data URL for later use
+                            articleImageUrl.value = e.target.result;
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                }
+            });
+            
+            // Drag and drop for image upload
+            imageUploadContainer.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('dragover');
+            });
+            
+            imageUploadContainer.addEventListener('dragleave', function() {
+                this.classList.remove('dragover');
+            });
+            
+            imageUploadContainer.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('dragover');
+                
+                if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                    const file = e.dataTransfer.files[0];
+                    if (file.type.startsWith('image/')) {
+                        articleImageFile.files = e.dataTransfer.files;
+                        
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            articleImagePreview.innerHTML = '';
+                            const img = document.createElement('img');
+                            img.src = e.target.result;
+                            img.alt = 'Image Preview';
+                            img.style.maxWidth = '200px';
+                            img.style.maxHeight = '150px';
+                            articleImagePreview.appendChild(img);
+                            
+                            // Store the image data URL for later use
+                            articleImageUrl.value = e.target.result;
+                        };
+                        reader.readAsDataURL(file);
+                    } else {
+                        showNotification('Please drop an image file', 'error');
+                    }
+                }
+            });
+            
+            // Video source selection
+            videoSourceSelect.addEventListener('change', function() {
+                if (this.value === 'upload') {
+                    videoUrlContainer.style.display = 'none';
+                } else {
+                    videoUrlContainer.style.display = 'block';
+                }
+            });
+            
+            // Preview video when URL is entered
+            document.getElementById('video-url').addEventListener('input', function() {
+                const preview = document.getElementById('video-preview');
+                preview.innerHTML = '';
+                if (this.value) {
+                    // Check if it's a YouTube URL
+                    if (this.value.includes('youtube.com') || this.value.includes('youtu.be')) {
+                        const videoId = extractYouTubeId(this.value);
+                        if (videoId) {
+                            const iframe = document.createElement('iframe');
+                            iframe.src = `https://www.youtube.com/embed/${videoId}`;
+                            iframe.width = '200';
+                            iframe.height = '150';
+                            iframe.allowFullscreen = true;
+                            preview.appendChild(iframe);
+                        } else {
+                            preview.innerHTML = '<p>Invalid YouTube URL</p>';
+                        }
+                    } else if (this.value.includes('vimeo.com')) {
+                        const videoId = extractVimeoId(this.value);
+                        if (videoId) {
+                            const iframe = document.createElement('iframe');
+                            iframe.src = `https://player.vimeo.com/video/${videoId}`;
+                            iframe.width = '200';
+                            iframe.height = '150';
+                            iframe.allowFullscreen = true;
+                            preview.appendChild(iframe);
+                        } else {
+                            preview.innerHTML = '<p>Invalid Vimeo URL</p>';
+                        }
+                    } else {
+                        const video = document.createElement('video');
+                        video.src = this.value;
+                        video.controls = true;
+                        video.width = '200';
+                        video.height = '150';
+                        video.onerror = function() {
+                            preview.innerHTML = '<p>Invalid video URL</p>';
+                        };
+                        preview.appendChild(video);
+                    }
+                }
+            });
+            
+            // Search functionality
+            searchBar.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                if (searchTerm) {
+                    const filteredArticles = articles.filter(article => 
+                        article.title.toLowerCase().includes(searchTerm) || 
+                        article.description.toLowerCase().includes(searchTerm)
+                    );
+                    
+                    const filteredVideos = videos.filter(video => 
+                        video.title.toLowerCase().includes(searchTerm) || 
+                        video.description.toLowerCase().includes(searchTerm)
+                    );
+                    
+                    renderArticles(filteredArticles);
+                    renderVideos(filteredVideos);
+                } else {
+                    renderArticles();
+                    renderVideos();
+                }
+            });
+            
+            // Admin login functionality
+            adminLoginBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                adminModal.style.display = 'flex';
+            });
+            
+            closeModal.addEventListener('click', function() {
+                adminModal.style.display = 'none';
+            });
+            
+            window.addEventListener('click', function(e) {
+                if (e.target === adminModal) {
+                    adminModal.style.display = 'none';
+                }
+            });
+            
+            adminLoginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('admin-email').value;
+                const password = document.getElementById('admin-password').value;
+                
+                if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+                    adminModal.style.display = 'none';
+                    adminPanel.style.display = 'block';
+                    showNotification('Admin login successful!', 'success');
+                } else {
+                    showNotification('Invalid email or password!', 'error');
+                }
+            });
+            
+            logoutBtn.addEventListener('click', function() {
+                adminPanel.style.display = 'none';
+                showNotification('Logged out successfully!', 'success');
+            });
+            
+            // Article form submission
+            articleForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const title = document.getElementById('article-title').value;
+                const description = document.getElementById('article-description').value;
+                const category = document.getElementById('article-category').value;
+                const imageUrl = articleImageUrl.value;
+                
+                if (!imageUrl) {
+                    showNotification('Please upload an image for the article', 'error');
+                    return;
+                }
+                
+                const newArticle = {
+                    id: Date.now().toString(),
+                    title,
+                    description,
+                    category,
+                    imageUrl,
+                    views: 0,
+                    timestamp: new Date().toISOString()
+                };
+                
+                articles.push(newArticle);
+                saveDataToFirebase();
+                
+                articleForm.reset();
+                articleImagePreview.innerHTML = '';
+                articleImageUrl.value = '';
+                
+                showNotification('Article uploaded successfully!', 'success');
+            });
+            
+            // Video form submission
+            videoForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const title = document.getElementById('video-title').value;
+                const description = document.getElementById('video-description').value;
+                const category = document.getElementById('video-category').value;
+                const source = document.getElementById('video-source').value;
+                const videoUrl = document.getElementById('video-url').value;
+                
+                if (!videoUrl) {
+                    showNotification('Please enter a video URL', 'error');
+                    return;
+                }
+                
+                const newVideo = {
+                    id: Date.now().toString(),
+                    title,
+                    description,
+                    category,
+                    source,
+                    videoUrl,
+                    views: 0,
+                    timestamp: new Date().toISOString()
+                };
+                
+                videos.push(newVideo);
+                saveDataToFirebase();
+                
+                videoForm.reset();
+                document.getElementById('video-preview').innerHTML = '';
+                
+                showNotification('Video uploaded successfully!', 'success');
+            });
+        }
+        
+        // Extract YouTube video ID from URL
+        function extractYouTubeId(url) {
+            const regExp = /^.*((youtu.be\/)|(v\/)|(\/u\/\w\/)|(embed\/)|(watch\?))\??v?=?([^#&?]*).*/;
+            const match = url.match(regExp);
+            return (match && match[7].length === 11) ? match[7] : false;
+        }
+        
+        // Extract Vimeo video ID from URL
+        function extractVimeoId(url) {
+            const regExp = /^.*(vimeo\.com\/)((channels\/[A-z]+\/)|(groups\/[A-z]+\/videos\/))?([0-9]+)/;
+            const match = url.match(regExp);
+            return match ? match[5] : false;
+        }
+        
+        // Update statistics
+        function updateStats() {
+            articlesCountEl.textContent = articles.length;
+            videosCountEl.textContent = videos.length;
+            
+            const totalViews = articles.reduce((sum, article) => sum + article.views, 0) + 
+                              videos.reduce((sum, video) => sum + video.views, 0);
+            totalViewsEl.textContent = totalViews;
+        }
+        
+        // Show notification
+        function showNotification(message, type) {
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Filter content by category
+        function filterContent(category) {
+            if (category === 'all') {
+                renderArticles();
+                renderVideos();
+            } else {
+                const filteredArticles = articles.filter(article => article.category === category);
+                const filteredVideos = videos.filter(video => video.category === category);
+                
+                renderArticles(filteredArticles);
+                renderVideos(filteredVideos);
+            }
+        }
+        
+        // Render articles on main page
+        function renderArticles(filteredArticles = null) {
+            articlesGrid.innerHTML = '';
+            const articlesToRender = filteredArticles || articles;
+            
+            if (articlesToRender.length === 0) {
+                articlesGrid.innerHTML = '<p>No articles found.</p>';
+                return;
+            }
+            
+            // Sort by timestamp (newest first)
+            articlesToRender.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            
+            articlesToRender.forEach(article => {
+                const articleCard = document.createElement('div');
+                articleCard.className = 'content-card';
+                articleCard.innerHTML = `
+                    <img src="${article.imageUrl}" alt="${article.title}" onerror="this.src='https://via.placeholder.com/300x200?text=Image+Not+Found'">
+                    <div class="content-info">
+                        <h3>${article.title}</h3>
+                        <p>${article.description}</p>
+                        <div style="display: flex; justify-content: space-between; margin-top: 1rem; font-size: 0.8rem; color: rgba(255,255,255,0.7);">
+                            <span>Category: ${article.category}</span>
+                            <span>Views: ${article.views}</span>
+                        </div>
+                    </div>
+                `;
+                
+                // Add click event to track views
+                articleCard.addEventListener('click', function() {
+                    article.views++;
+                    updateStats();
+                    saveDataToFirebase();
+                });
+                
+                articlesGrid.appendChild(articleCard);
+            });
+        }
+        
+        // Render videos on main page
+        function renderVideos(filteredVideos = null) {
+            videosGrid.innerHTML = '';
+            const videosToRender = filteredVideos || videos;
+            
+            if (videosToRender.length === 0) {
+                videosGrid.innerHTML = '<p>No videos found.</p>';
+                return;
+            }
+            
+            // Sort by timestamp (newest first)
+            videosToRender.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            
+            videosToRender.forEach(video => {
+                const videoCard = document.createElement('div');
+                videoCard.className = 'content-card';
+                
+                // Create video element based on source
+                let videoElement;
+                if (video.source === 'youtube') {
+                    const videoId = extractYouTubeId(video.videoUrl);
+                    if (videoId) {
+                        videoElement = `<iframe src="https://www.youtube.com/embed/${videoId}" frameborder="0" allowfullscreen></iframe>`;
+                    } else {
+                        videoElement = `<p>Invalid YouTube URL</p>`;
+                    }
+                } else if (video.source === 'vimeo') {
+                    const videoId = extractVimeoId(video.videoUrl);
+                    if (videoId) {
+                        videoElement = `<iframe src="https://player.vimeo.com/video/${videoId}" frameborder="0" allowfullscreen></iframe>`;
+                    } else {
+                        videoElement = `<p>Invalid Vimeo URL</p>`;
+                    }
+                } else {
+                    videoElement = `
+                        <video controls>
+                            <source src="${video.videoUrl}" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    `;
+                }
+                
+                videoCard.innerHTML = `
+                    ${videoElement}
+                    <div class="content-info">
+                        <h3>${video.title}</h3>
+                        <p>${video.description}</p>
+                        <div style="display: flex; justify-content: space-between; margin-top: 1rem; font-size: 0.8rem; color: rgba(255,255,255,0.7);">
+                            <span>Category: ${video.category}</span>
+                            <span>Views: ${video.views}</span>
+                        </div>
+                    </div>
+                `;
+                
+                // Add click event to track views
+                videoCard.addEventListener('click', function() {
+                    video.views++;
+                    updateStats();
+                    saveDataToFirebase();
+                });
+                
+                videosGrid.appendChild(videoCard);
+            });
+        }
+        
+        // Render articles in admin panel
+        function renderAdminArticles() {
+            adminArticlesGrid.innerHTML = '';
+            
+            if (articles.length === 0) {
+                adminArticlesGrid.innerHTML = '<p>No articles uploaded yet.</p>';
+                return;
+            }
+            
+            // Sort by timestamp (newest first)
+            const sortedArticles = [...articles].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            
+            sortedArticles.forEach(article => {
+                const articleCard = document.createElement('div');
+                articleCard.className = 'content-card';
+                articleCard.innerHTML = `
+                    <img src="${article.imageUrl}" alt="${article.title}" onerror="this.src='https://via.placeholder.com/300x200?text=Image+Not+Found'">
+                    <div class="content-info">
+                        <h3>${article.title}</h3>
+                        <p>${article.description}</p>
+                        <div style="display: flex; justify-content: space-between; margin-top: 1rem;">
+                            <span>Category: ${article.category}</span>
+                            <span>Views: ${article.views}</span>
+                        </div>
+                        <button class="delete-btn" data-id="${article.id}" data-type="article">Delete</button>
+                    </div>
+                `;
+                adminArticlesGrid.appendChild(articleCard);
+            });
+            
+            // Add event listeners to delete buttons
+            document.querySelectorAll('.delete-btn[data-type="article"]').forEach(button => {
+                button.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    deleteArticle(id);
+                });
+            });
+        }
+        
+        // Render videos in admin panel
+        function renderAdminVideos() {
+            adminVideosGrid.innerHTML = '';
+            
+            if (videos.length === 0) {
+                adminVideosGrid.innerHTML = '<p>No videos uploaded yet.</p>';
+                return;
+            }
+            
+            // Sort by timestamp (newest first)
+            const sortedVideos = [...videos].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            
+            sortedVideos.forEach(video => {
+                const videoCard = document.createElement('div');
+                videoCard.className = 'content-card';
+                
+                // Create video element based on source
+                let videoElement;
+                if (video.source === 'youtube') {
+                    const videoId = extractYouTubeId(video.videoUrl);
+                    if (videoId) {
+                        videoElement = `<iframe src="https://www.youtube.com/embed/${videoId}" frameborder="0" allowfullscreen></iframe>`;
+                    } else {
+                        videoElement = `<p>Invalid YouTube URL</p>`;
+                    }
+                } else if (video.source === 'vimeo') {
+                    const videoId = extractVimeoId(video.videoUrl);
+                    if (videoId) {
+                        videoElement = `<iframe src="https://player.vimeo.com/video/${videoId}" frameborder="0" allowfullscreen></iframe>`;
+                    } else {
+                        videoElement = `<p>Invalid Vimeo URL</p>`;
+                    }
+                } else {
+                    videoElement = `
+                        <video controls>
+                            <source src="${video.videoUrl}" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    `;
+                }
+                
+                videoCard.innerHTML = `
+                    ${videoElement}
+                    <div class="content-info">
+                        <h3>${video.title}</h3>
+                        <p>${video.description}</p>
+                        <div style="display: flex; justify-content: space-between; margin-top: 1rem;">
+                            <span>Category: ${video.category}</span>
+                            <span>Views: ${video.views}</span>
+                        </div>
+                        <button class="delete-btn" data-id="${video.id}" data-type="video">Delete</button>
+                    </div>
+                `;
+                adminVideosGrid.appendChild(videoCard);
+            });
+            
+            // Add event listeners to delete buttons
+            document.querySelectorAll('.delete-btn[data-type="video"]').forEach(button => {
+                button.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    deleteVideo(id);
+                });
+            });
+        }
+        
+        // Delete article
+        function deleteArticle(id) {
+            if (confirm('Are you sure you want to delete this article?')) {
+                articles = articles.filter(article => article.id !== id);
+                saveDataToFirebase();
+                showNotification('Article deleted successfully!', 'success');
+            }
+        }
+        
+        // Delete video
+        function deleteVideo(id) {
+            if (confirm('Are you sure you want to delete this video?')) {
+                videos = videos.filter(video => video.id !== id);
+                saveDataToFirebase();
+                showNotification('Video deleted successfully!', 'success');
+            }
+        }
+    </script>
+</body>
+</html>
